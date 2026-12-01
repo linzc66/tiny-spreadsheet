@@ -1,3 +1,3 @@
-[![make.fun](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun)
+![make.fun](https://img.shields.io/badge/make.fun-bounty-blue)
 
-Tiny spreadsheet engine.
+Tiny spreadsheet.

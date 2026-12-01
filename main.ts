@@ -20,7 +20,7 @@ while(t[p]=='%'){p++;l=[3,'/',l,[0,100]]}
 while(P[t[p]]>=m){let o=t[p];p++;l=[3,o,l,ex(P[o]+1)]}
 return l}
 try{let e=ex(0);if(t[p])throw 0;return e}catch{return[5]}}
-function N(v){if(v?.e)throw v;if(v===null)return 0;if(v===+v)return v;if(v===!!v)return v?1:0;if(v===v+''){let s=v.trim(),p=s.endsWith('%');if(p)s=s.slice(0,-1);let x=+s;if(s===''||isNaN(x)||/[^0-9.eE+-]/.test(s))throw E('#VALUE!');return p?x/100:x}throw E('#VALUE!')}
+function N(v){if(v?.e)throw v;if(v===null)return 0;if(v===+v)return v;if(v===!!v)return v?1:0;if(v===v+''){let s=v.trim(),p=s.endsWith('%');if(p)s=s.slice(0,-1);let x=+s;if(s===''||x!=x||/[^0-9.eE+-]/.test(s))throw E('#VALUE!');return p?x/100:x}throw E('#VALUE!')}
 function T(v){if(v?.e)throw v;if(v===null)return '';if(v===v+'')return v;if(v===!!v)return v?'TRUE':'FALSE';if(v===+v)return ''+ +v.toPrecision(15);throw E('#VALUE!')}
 function B(v){if(v?.e)throw v;if(v===!!v)return v;if(v===+v)return v!==0;if(v===null)return false;if(v===v+''){let s=v.toLowerCase();if(s=='true'||s=='false')return s=='true'}throw E('#VALUE!')}
 function R(v){return v===+v?0:v===v+''?1:2}
@@ -55,7 +55,7 @@ if(P[o]==1){let d=C(x,y);return o=='='?d==0:o=='<>'?d!=0:o=='<'?d<0:o=='>'?d>0:o
 let u=N(x),v=N(y),r;
 if(o=='+')r=u+v;else if(o=='-')r=u-v;else if(o=='*')r=u*v;
 else if(o=='/'){if(v==0)throw E('#DIV/0!');r=u/v}
-else{if(u==0&&v==0)throw E('#NUM!');if(u==0&&v<0)throw E('#DIV/0!');r=Math.pow(u,v)}
+else{if(u==0&&v<=0)throw E(v==0?'#NUM!':'#DIV/0!');r=Math.pow(u,v)}
 if(!isFinite(r))throw E('#NUM!');return r===0?0:r}
 let n=a[1],aa=a[2],g=AR[n];if(g!==undefined&&(aa.length<(g/10|0)||aa.length>g%10))throw E('#VALUE!');
 if(n=='SUM'||n=='AVERAGE'||n=='MIN'||n=='MAX'||n=='COUNT'||n=='CONCAT'){let o=K(aa),md=n=='COUNT'?1:n=='CONCAT'?2:0,s=md==2?'':0,c=0,mn=1/0,mx=-1/0;
@@ -99,4 +99,5 @@ if(hit)Y[k]=1}
 let o='';
 for(let q of O)o+=q[1]+'\t'+V(U(q[0]))+'\n';
 return o}
-for(let d of fs.readdirSync('/input'))try{let s=D('/input/'+d+'/workbook.txt'),o='/output/'+d;fs.mkdirSync(o,{recursive:true});fs.writeFileSync(o+'/values.txt',s)}catch(e){}
+let e=process.env,I=e.MAKEFUN_INPUT_DIR||'/input',Q=e.MAKEFUN_OUTPUT_DIR||'/output';
+for(let d of fs.readdirSync(I))try{let s=D(I+'/'+d+'/workbook.txt'),o=Q+'/'+d;fs.mkdirSync(o,{recursive:true});fs.writeFileSync(o+'/values.txt',s)}catch(e){}
